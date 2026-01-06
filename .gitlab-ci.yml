@@ -6,16 +6,16 @@ stages:
 
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
-  IMAGE_BASE: "registry.gitlab.com/diplomas-digitales-bachiller/diploma-backend"
-  IMAGE_NAME: "$IMAGE_BASE:$CI_COMMIT_REF_NAME"
-  IMAGE_TAG: "$CI_COMMIT_REF_NAME"
-  CONTAINER_NAME: "diploma-backend"
-  HOST_PORT: "3000"
-  CONTAINER_PORT: "5000"
+  # ACTUALIZADO: Nueva ruta del proyecto
+  IMAGE_BASE: "registry.gitlab.com/certificaciones-minedu/certificacion_backend"
+  IMAGE_NAME: "$IMAGE_BASE:$CI_COMMIT_REF_SLUG"
+  CONTAINER_NAME: "certificacion-backend" # Nombre sugerido más genérico
+  HOST_PORT: "3001"
+  CONTAINER_PORT: "3001"
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
   GIT_DEPTH: "0"
   DOCKER_TLS_CERTDIR: ""
-  SSH_IP: "$SSH_IP"
+  # Asegúrate de que SSH_IP_DEVELOP esté configurada en Settings > CI/CD > Variables
 
 workflow:
   rules:
@@ -34,19 +34,13 @@ build-sonar:
     key: "sonar-cache-$CI_COMMIT_REF_SLUG"
     paths:
       - "${SONAR_USER_HOME}/cache"
-      - sonar-scanner/
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
       when: on_success
     - when: never
   script: 
-   | 
-    echo "Sonar"
-   #mvn verify sonar:sonar \
-   #  -Dsonar.projectKey=diplomas-digitales-bachiller_diploma-backend_cfb8efa9-db5e-449e-8e74-35db15a55dab \
-   #  -Dsonar.host.url=$SONAR_HOST_URL \
-   #  -Dsonar.login=$SONAR_TOKEN \
-   #  -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+    - echo "Ejecutando Sonar para el nuevo proyecto certificacion_backend"
+    # mvn verify sonar:sonar -Dsonar.projectKey=certificacion_backend ...
   tags:
     - docker
   allow_failure: true
@@ -60,8 +54,6 @@ build:
         echo "Skip manual execution"
         exit 0
       fi
-      echo "Compilando con Maven y Java 21"
-      mvn -v
       mvn clean package -DskipTests
   artifacts:
     paths:
@@ -78,20 +70,19 @@ docker-build:
   services:
     - docker:dind
   script:
-    - sed -i "s|=diploma-backend|=diploma-backend-$CI_COMMIT_REF_NAME|" Dockerfile
-    - cat Dockerfile
+    # Modificamos el Dockerfile para que el nombre sea consistente con el nuevo proyecto
+    - sed -i "s|=diploma-backend|=certificacion-backend-$CI_COMMIT_REF_SLUG|" Dockerfile
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
     - docker build -t $IMAGE_NAME .
     - docker push $IMAGE_NAME
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: never
-    - if: '$CI_COMMIT_BRANCH && $CI_COMMIT_TAG == null'
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "main"'
       when: on_success
     - when: manual
   tags:
     - docker
-    - web
 
 deploy:
   stage: deploy
@@ -104,40 +95,34 @@ deploy:
     - chmod 600 /tmp/id_rsa
     - ssh-keyscan -H $SSH_IP_DEVELOP >> /tmp/known_hosts
   script:
-    - cat $ENV > application.properties
+    # Creamos el archivo de propiedades desde la variable de GitLab
+    - echo "$ENV_PROPERTIES" > application.properties 
     - envsubst < docker/deploy.sh > deploy.sh
     - envsubst < docker/docker-compose.yml > docker-compose.yml
-    - scp -i /tmp/id_rsa -o StrictHostKeyChecking=no -o UserKnownHostsFile=/tmp/known_hosts deploy.sh docker-compose.yml deployer@$SSH_IP_DEVELOP:diploma-backend/
-    - scp -i /tmp/id_rsa -o StrictHostKeyChecking=no -o UserKnownHostsFile=/tmp/known_hosts src/main/resources/model.conf deployer@$SSH_IP_DEVELOP:diploma-backend/config/
-    - scp -i /tmp/id_rsa -o StrictHostKeyChecking=no -o UserKnownHostsFile=/tmp/known_hosts src/main/resources/policy.csv deployer@$SSH_IP_DEVELOP:diploma-backend/config/
-    - scp -i /tmp/id_rsa -o StrictHostKeyChecking=no -o UserKnownHostsFile=/tmp/known_hosts application.properties deployer@$SSH_IP_DEVELOP:diploma-backend/config/
-    - scp -i /tmp/id_rsa -o StrictHostKeyChecking=no -o UserKnownHostsFile=/tmp/known_hosts docker/minedu.crt deployer@$SSH_IP_DEVELOP:diploma-backend/config/
+    
+    # Directorio de destino actualizado en el servidor (opcional cambiar la carpeta)
+    - DEPLOY_DIR="certificacion-backend"
+    - ssh -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts deployer@$SSH_IP_DEVELOP "mkdir -p $DEPLOY_DIR/config"
+    
+    - scp -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts deploy.sh docker-compose.yml deployer@$SSH_IP_DEVELOP:$DEPLOY_DIR/
+    - scp -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts src/main/resources/model.conf src/main/resources/policy.csv docker/minedu.crt deployer@$SSH_IP_DEVELOP:$DEPLOY_DIR/config/
+    - scp -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts application.properties deployer@$SSH_IP_DEVELOP:$DEPLOY_DIR/config/
 
     - |
-      ssh -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts deployer@$SSH_IP_DEVELOP << 'EOF'
-       cd diploma-backend
-       chmod +x deploy.sh
-      ./deploy.sh
-       rm -f ./deploy.sh
+      ssh -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts deployer@$SSH_IP_DEVELOP << EOF
+        cd $DEPLOY_DIR
+        chmod +x deploy.sh
+        ./deploy.sh
+        rm -f ./deploy.sh
       EOF
   after_script:
     - rm -f /tmp/id_rsa
   environment:
     name: $CI_COMMIT_REF_NAME
-    url: https://$CI_COMMIT_REF_NAME.diplomas.minedu.gob.bo
+    url: https://$CI_COMMIT_REF_NAME.certificaciones.minedu.gob.bo
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      when: never
-
-    - if: '$CI_COMMIT_BRANCH == "staging"'
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "main"'
       when: on_success
-
-    - if: '$CI_COMMIT_BRANCH == "develop"'
-      when: on_success
-
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: on_success
-
     - when: never
   tags:
     - docker
