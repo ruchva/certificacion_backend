@@ -1,0 +1,107 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="cod-certificacion" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="gestion" class="java.lang.String"/>
+	<query language="sql"><![CDATA[]]></query>
+	<field name="rude" class="java.lang.String"/>
+	<field name="cedulaIdentidad" class="java.lang.String"/>
+	<field name="apellidoPaterno" class="java.lang.String"/>
+	<field name="apellidoMaterno" class="java.lang.String"/>
+	<field name="nombres" class="java.lang.String"/>
+	<field name="fechaNacimiento" class="java.lang.String"/>
+	<field name="departamento" class="java.lang.String"/>
+	<field name="provincia" class="java.lang.String"/>
+	<field name="localidad" class="java.lang.String"/>
+	<field name="contrastado" class="java.lang.String"/>
+	<field name="codigoCertificacion" class="java.lang.String"/>
+	<background splitType="Stretch"/>
+	<title height="80" splitType="Stretch">
+		<element kind="staticText" uuid="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d" x="0" y="0" width="555" height="30" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[CODIGO DE CERTIFICACIÓN DE DIPLOMA DE BACHILLER DIGITAL]]></text>
+		</element>
+		<element kind="textField" uuid="2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e" x="0" y="30" width="555" height="20" fontSize="14.0" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["GESTIÓN " + $P{gestion}]]></expression>
+		</element>
+	</title>
+	<detail>
+		<band height="400" splitType="Stretch">
+			<element kind="staticText" uuid="3c4d5e6f-7a8b-9c0d-1e2f-3a4b5c6d7e8f" mode="Opaque" x="0" y="10" width="555" height="20" backcolor="#BABABA" fontSize="12.0" bold="true">
+				<text><![CDATA[Datos del estudiante]]></text>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			</element>
+			<element kind="staticText" uuid="4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f9a" x="0" y="40" width="100" height="20">
+				<text><![CDATA[Código RUDE:]]></text>
+			</element>
+			<element kind="textField" uuid="5e6f7a8b-9c0d-1e2f-3a4b-5c6d7e8f9a0b" x="110" y="40" width="170" height="20">
+				<expression><![CDATA[$F{rude}]]></expression>
+			</element>
+			<element kind="staticText" uuid="6f7a8b9c-0d1e-2f3a-4b5c-6d7e8f9a0b1c" x="290" y="40" width="110" height="20">
+				<text><![CDATA[Cédula de Identidad:]]></text>
+			</element>
+			<element kind="textField" uuid="7a8b9c0d-1e2f-3a4b-5c6d-7e8f9a0b1c2d" x="410" y="40" width="145" height="20">
+				<expression><![CDATA[$F{cedulaIdentidad}]]></expression>
+			</element>
+			<element kind="staticText" uuid="8b9c0d1e-2f3a-4b5c-6d7e-8f9a0b1c2d3e" x="0" y="70" width="100" height="20">
+				<text><![CDATA[Apellido Paterno:]]></text>
+			</element>
+			<element kind="textField" uuid="9c0d1e2f-3a4b-5c6d-7e8f-9a0b1c2d3e4f" x="110" y="70" width="170" height="20">
+				<expression><![CDATA[$F{apellidoPaterno}]]></expression>
+			</element>
+			<element kind="staticText" uuid="0d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a" x="290" y="70" width="110" height="20">
+				<text><![CDATA[Apellido Materno:]]></text>
+			</element>
+			<element kind="textField" uuid="1e2f3a4b-5c6d-7e8f-9a0b-1c2d3e4f5a6b" x="410" y="70" width="145" height="20">
+				<expression><![CDATA[$F{apellidoMaterno}]]></expression>
+			</element>
+			<element kind="staticText" uuid="2f3a4b5c-6d7e-8f9a-0b1c-2d3e4f5a6b7c" x="0" y="100" width="100" height="20">
+				<text><![CDATA[Nombre(s):]]></text>
+			</element>
+			<element kind="textField" uuid="3a4b5c6d-7e8f-9a0b-1c2d-3e4f5a6b7c8d" x="110" y="100" width="445" height="20">
+				<expression><![CDATA[$F{nombres}]]></expression>
+			</element>
+			<element kind="staticText" uuid="4b5c6d7e-8f9a-0b1c-2d3e-4f5a6b7c8d9e" mode="Opaque" x="0" y="140" width="555" height="20" backcolor="#BABABA" fontSize="12.0" bold="true">
+				<text><![CDATA[Datos del Certificado de Nacimiento]]></text>
+			</element>
+			<element kind="staticText" uuid="5c6d7e8f-9a0b-1c2d-3e4f-5a6b7c8d9e0f" x="0" y="170" width="100" height="20">
+				<text><![CDATA[Fecha Nacimiento:]]></text>
+			</element>
+			<element kind="textField" uuid="6d7e8f9a-0b1c-2d3e-4f5a-6b7c8d9e0f1a" x="110" y="170" width="170" height="20">
+				<expression><![CDATA[$F{fechaNacimiento}]]></expression>
+			</element>
+			<element kind="staticText" uuid="7e8f9a0b-1c2d-3e4f-5a6b-7c8d9e0f1a2b" x="290" y="170" width="110" height="20">
+				<text><![CDATA[Departamento:]]></text>
+			</element>
+			<element kind="textField" uuid="8f9a0b1c-2d3e-4f5a-6b7c-8d9e0f1a2b3c" x="410" y="170" width="145" height="20">
+				<expression><![CDATA[$F{departamento}]]></expression>
+			</element>
+			<element kind="staticText" uuid="9a0b1c2d-3e4f-5a6b-7c8d-9e0f1a2b3c4d" x="0" y="200" width="100" height="20">
+				<text><![CDATA[Provincia:]]></text>
+			</element>
+			<element kind="textField" uuid="0b1c2d3e-4f5a-6b7c-8d9e-0f1a2b3c4d5e" x="110" y="200" width="170" height="20">
+				<expression><![CDATA[$F{provincia}]]></expression>
+			</element>
+			<element kind="staticText" uuid="1c2d3e4f-5a6b-7c8d-9e0f-1a2b3c4d5e6f" x="290" y="200" width="110" height="20">
+				<text><![CDATA[Localidad:]]></text>
+			</element>
+			<element kind="textField" uuid="2d3e4f5a-6b7c-8d9e-0f1a-2b3c4d5e6f7a" x="410" y="200" width="145" height="20">
+				<expression><![CDATA[$F{localidad}]]></expression>
+			</element>
+			<element kind="staticText" uuid="3e4f5a6b-7c8d-9e0f-1a2b-3c4d5e6f7a8b" x="0" y="230" width="180" height="20">
+				<text><![CDATA[Tiene contrastación con SERECI:]]></text>
+			</element>
+			<element kind="textField" uuid="4f5a6b7c-8d9e-0f1a-2b3c-4d5e6f7a8b9c" x="190" y="230" width="365" height="20">
+				<expression><![CDATA[$F{contrastado}]]></expression>
+			</element>
+			<element kind="staticText" uuid="5a6b7c8d-9e0f-1a2b-3c4d-5e6f7a8b9c0d" mode="Opaque" x="0" y="270" width="555" height="20" backcolor="#BABABA" fontSize="14.0" bold="true" hTextAlign="Center">
+				<text><![CDATA[CÓDIGO]]></text>
+			</element>
+			<element kind="textField" uuid="6b7c8d9e-0f1a-2b3c-4d5e-6f7a8b9c0d1e" mode="Opaque" x="0" y="300" width="555" height="40" backcolor="#BABABA" fontSize="24.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{codigoCertificacion}]]></expression>
+			</element>
+			<element kind="staticText" uuid="7c8d9e0f-1a2b-3c4d-5e6f-7a8b9c0d1e2f" x="0" y="350" width="555" height="50" fontSize="10.0" hTextAlign="Center">
+				<text><![CDATA[Importante: Éste código es de uso único, para una certificación gratuita del Diploma de Bachiller Digital.
+Para obtener su Diploma de Bachiller Digital o la certificación del Diploma de Bachiller dirigirse a la página web de su Dirección Departamental de Educación]]></text>
+			</element>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        color: #333;
+      }
+
+      .header {
+        background: #004080;
+        color: white;
+        padding: 10px;
+        text-align: center;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .footer {
+        background: #f2f2f2;
+        padding: 10px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+      }
+
+      .button {
+        display: inline-block;
+        background-color: #88898a;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header">
+      SISTEMA DE GESTIÓN DE DIPLOMAS DE BACHILLER DIGITAL
+    </div>
+    <div class="content">
+      <p>Estimado/a Director/a,</p>
+
+      <p>
+        Le informamos que el estudiante con <strong>RUDE {{rude}}</strong> ha
+        recibido una observación en el sistema.
+      </p>
+
+      <p>
+        Por favor, revise la observación correspondiente y tome las acciones
+        necesarias.
+      </p>
+
+      <p><a href="{{url}}" class="button">Ir al Sistema</a></p>
+
+      <p>Gracias por su atención.</p>
+    </div>
+    <div class="footer">
+      &copy; 2025 Ministerio de Educación – Todos los derechos reservados
+    </div>
+  </body>
+</html>

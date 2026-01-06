@@ -1,0 +1,122 @@
+{"properties": [
+  {
+    "name": "info.app.version",
+    "type": "java.lang.String",
+    "description": "A description for 'info.app.version'"
+  },
+  {
+    "name": "jwt.secret",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.secret'"
+  },
+  {
+    "name": "jwt.access.expiration",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.access.expiration'"
+  },
+  {
+    "name": "jwt.refresh.expiration",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.refresh.expiration'"
+  },
+  {
+    "name": "app.scheduling.delete-expired-tokens.cron",
+    "type": "java.lang.String",
+    "description": "A description for 'app.scheduling.delete-expired-tokens.cron'"
+  },
+  {
+    "name": "refresh.token.name",
+    "type": "java.lang.String",
+    "description": "A description for 'refresh.token.name'"
+  },
+  {
+    "name": "refresh.token.expires.in",
+    "type": "java.lang.String",
+    "description": "A description for 'refresh.token.expires.in'"
+  },
+  {
+    "name": "refresh.token.rotate.in",
+    "type": "java.lang.String",
+    "description": "A description for 'refresh.token.rotate.in'"
+  },
+  {
+    "name": "refresh.token.secure",
+    "type": "java.lang.String",
+    "description": "A description for 'refresh.token.secure'"
+  },
+  {
+    "name": "refresh.token.domain",
+    "type": "java.lang.String",
+    "description": "A description for 'refresh.token.domain'"
+  },
+  {
+    "name": "refresh.token.path",
+    "type": "java.lang.String",
+    "description": "A description for 'refresh.token.path'"
+  },
+  {
+    "name": "refresh.token.revisions",
+    "type": "java.lang.String",
+    "description": "A description for 'refresh.token.revisions'"
+  },
+  {
+    "name": "api.servicio.diploma.url",
+    "type": "java.lang.String",
+    "description": "A description for 'api.servicio.diploma.url'"
+  },
+  {
+    "name": "app.token",
+    "type": "java.lang.String",
+    "description": "A description for 'app.token'"
+  },
+  {
+    "name": "api.servicio.diploma.generate.async",
+    "type": "java.lang.String",
+    "description": "A description for 'api.servicio.diploma.generate.async'"
+  },
+  {
+    "name": "api.servicio.diploma.generate.sync",
+    "type": "java.lang.String",
+    "description": "A description for 'api.servicio.diploma.generate.sync'"
+  },
+  {
+    "name": "app.jacobitus.api.firma.lote",
+    "type": "java.lang.String",
+    "description": "A description for 'app.jacobitus.api.firma.lote'"
+  },
+  {
+    "name": "sie.datasource.url",
+    "type": "java.lang.String",
+    "description": "A description for 'sie.datasource.url'"
+  },
+  {
+    "name": "sie.datasource.username",
+    "type": "java.lang.String",
+    "description": "A description for 'sie.datasource.username'"
+  },
+  {
+    "name": "sie.datasource.password",
+    "type": "java.lang.String",
+    "description": "A description for 'sie.datasource.password'"
+  },
+  {
+    "name": "sie.datasource.driver-class-name",
+    "type": "java.lang.String",
+    "description": "A description for 'sie.datasource.driver-class-name'"
+  },
+  {
+    "name": "casbin.jdbc.schema",
+    "type": "java.lang.String",
+    "description": "A description for 'casbin.jdbc.schema'"
+  },
+  {
+    "name": "casbin.jdbc.table-name",
+    "type": "java.lang.String",
+    "description": "A description for 'casbin.jdbc.table-name'"
+  },
+  {
+    "name": "casbin.jdbc.auto-create-table",
+    "type": "java.lang.String",
+    "description": "A description for 'casbin.jdbc.auto-create-table'"
+  }
+]}

@@ -1,0 +1,48 @@
+package com.minedu.planificacion.diploma.diploma_backend.application.services.impl;
+
+import com.minedu.planificacion.diploma.diploma_backend.infrastructure.persistence.entities.NotificacionesEntity;
+import com.minedu.planificacion.diploma.diploma_backend.infrastructure.persistence.repositories.NotificacionesRepository;
+import com.minedu.planificacion.diploma.diploma_backend.application.services.NotificacionesService;
+
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class NotificacionesServiceImpl implements NotificacionesService {
+
+  private final NotificacionesRepository repo;
+
+  public NotificacionesServiceImpl(NotificacionesRepository repo) {
+    this.repo = repo;
+  }
+
+  @Override
+  public NotificacionesEntity crearNotificacion(Long usuarioId, String titulo, String mensaje, String tipo) {
+    NotificacionesEntity noti = new NotificacionesEntity();
+    noti.setUsuarioId(usuarioId);
+    noti.setTitulo(titulo);
+    noti.setMensaje(mensaje);
+    noti.setTipo(tipo);
+    // noti.setReferenciaId(referenciaId);
+    return repo.save(noti);
+  }
+
+  @Override
+  public List<NotificacionesEntity> obtenerPorUsuario(Long usuarioId) {
+    return repo.findByUsuarioIdOrderByCreatedAtDesc(usuarioId);
+  }
+
+  @Override
+  public Long contarNoLeidas(Long usuarioId) {
+    return repo.countByUsuarioIdAndLeidaFalse(usuarioId);
+  }
+
+  @Override
+  public void marcarComoLeida(Long id) {
+    repo.findById(id).ifPresent(n -> {
+      n.setLeida(true);
+      repo.save(n);
+    });
+  }
+}

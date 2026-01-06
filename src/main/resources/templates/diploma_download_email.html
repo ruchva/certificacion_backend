@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Tu Diploma de Bachiller</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      color: #333;
+    }
+
+    .header {
+      background: #004080;
+      color: white;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .footer {
+      background: #f2f2f2;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .button {
+      display: inline-block;
+      background-color: #88898a;
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h1>Tu Diploma de Bachiller</h1>
+  </div>
+  <div class="content">
+    <p>Estimado/a {{nombreCompleto}},</p>
+    <p>Adjunto a este correo, encontrarás el enlace para descargar tu diploma de bachiller, serie {{numeroSerie}}.</p>
+    <p>Haz clic en el siguiente enlace para descargarlo:</p>
+    <p><a href="{{downloadLink}}" class="button">Descargar Diploma</a></p>
+    <p>Este enlace es válido por 1 hora.</p>
+    <p>Si tienes alguna consulta, no dudes en contactarnos.</p>
+  </div>
+  <div class="footer">
+    <p>Ministerio de Educación - Sistema de Gestión de Diplomas de Bachiller con Firma Digital</p>
+    <p>&copy; 2025 – Todos los derechos reservados</p>
+  </div>
+</body>
+
+</html>
