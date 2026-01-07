@@ -78,14 +78,20 @@ public class WebConfig implements WebMvcConfigurer {
         // *.2 Configuración de seguridad HTTP
         http.authorizeHttpRequests(authz -> authz
                     // * endpoints publicos
-                    .requestMatchers("/api/estado"
-                                    ,"/api/auth"
-                                    ,"/api/login"
-                                    ,"/ws-diplomas/**"
-                                    ,"/api/verificacion/**"
-                                    ,"/api/debug/**"
-                                    ,"/swagger-ui/**"
-                                    ,"/v3/api-docs/**").permitAll()
+                    .requestMatchers(
+            "/api/estado",
+                        "/api/auth",
+                        "/api/login",
+                        "/ws-diplomas/**",
+                        "/api/verificacion/**",
+                        "/api/debug/**",
+                        "/swagger-ui/**",
+                        "/v3/api-docs/**",
+                        "/api/servicios",
+                        "/api/nacionalidad-tipo",
+                        "/api/precios",
+                        "/api/solicitudes"
+                    ).permitAll()
                     // * endpoints del worker, protegido por token estático
                     .requestMatchers("/api/worker/**").hasAuthority("ROLE_WORKER")
                     .requestMatchers("/api/worker/documentos/**").hasAuthority("ROLE_WORKER")
@@ -120,7 +126,7 @@ public class WebConfig implements WebMvcConfigurer {
     CorsConfigurationSource configurationSource() {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOriginPatterns(Arrays.asList("*"));
-        config.setAllowedOrigins(Arrays.asList("http://100.0.102.147:3000"));
+        config.setAllowedOrigins(Arrays.asList("http://100.0.102.147:3001"));
         config.setAllowedMethods(Arrays.asList("POST", "GET", "PUT", "DELETE"));
         config.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type"));
         config.setAllowCredentials(true);
@@ -143,9 +149,15 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(casbinInterceptor)
             .addPathPatterns("/api/**") // * todos los endpoint
-            .excludePathPatterns("/api/worker/**"
-                                    ,"/api/auth"
-                                    ,"/api/login"
-                                    ,"/api/estado");// * excluye publicos
+            .excludePathPatterns(
+                "/api/worker/**",
+                "/api/auth",
+                "/api/login",
+                "/api/estado",
+                "/api/servicios",
+                "/api/nacionalidad-tipo",
+                "/api/precios",
+                "/api/solicitudes"
+        );// * excluye publicos
     }
 }

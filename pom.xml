@@ -9,11 +9,11 @@
 		<version>3.5.3</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.minedu.planificacion.diploma</groupId>
-	<artifactId>diploma-backend</artifactId>
+	<groupId>com.minedu.planificacion.certificacion</groupId>
+	<artifactId>certificacion-backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>diploma-backend</name>
-	<description>Backend Core for Diploma Management</description>
+	<name>certificacion-backend</name>
+	<description>Backend Core for certificacion Management</description>
 	<url />
 	<licenses>
 		<license />
