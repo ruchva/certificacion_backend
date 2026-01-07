@@ -10,6 +10,7 @@ import com.minedu.planificacion.diploma.diploma_backend.application.services.Sol
 import com.minedu.planificacion.diploma.diploma_backend.domain.models.SolicitudesModel;
 import com.minedu.planificacion.diploma.diploma_backend.infrastructure.persistence.repositories.ReglaCostosRepository;
 import com.minedu.planificacion.diploma.diploma_backend.infrastructure.persistence.repositories.SolicitudesRepository;
+import com.minedu.planificacion.diploma.diploma_backend.infrastructure.persistence.repositories.TramitesSolicitudesRepository;
 import com.minedu.planificacion.diploma.diploma_backend.presentation.requests.CantidadRequest;
 import com.minedu.planificacion.diploma.diploma_backend.presentation.requests.SolicitudesRequest;
 
@@ -20,17 +21,25 @@ public class SolicitudesServiceImpl implements SolicitudesService {
 
     @Autowired
     private ReglaCostosRepository reglaCostosRepository;
+    
+    @Autowired
+    private TramitesSolicitudesRepository tramitesSolicitudesRepository;
 
     @Override
     public SolicitudesModel insertar(SolicitudesRequest solicitudesRequest) {
         Map<String, Object> solicitudRegistro = solicitudesRepository.insertar(solicitudesRequest);
+
+        UUID idSolicitud = (UUID) solicitudRegistro.get("id_solicitud");
 
         for (CantidadRequest cantidad : solicitudesRequest.getCantidad()) {
             Map<String, Object> idRegla = reglaCostosRepository.buscar(
                     cantidad.getIdServicio(),
                     cantidad.getIdNacionalidadTipo(),
                     cantidad.getIdPrecio());
-            System.out.println(idRegla.get("id_regla_costos"));
+    
+            Integer idReglaCostos = (Integer) idRegla.get("id_regla_costos");
+    
+            tramitesSolicitudesRepository.insertar((UUID) solicitudRegistro.get("id_solicitud"), idReglaCostos);
         }
 
         SolicitudesModel solicitud = new SolicitudesModel();
