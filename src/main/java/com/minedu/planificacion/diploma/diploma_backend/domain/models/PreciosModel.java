@@ -6,7 +6,7 @@ import lombok.Data;
 
 @Data
 public class PreciosModel {
-    private Integer idPrecio;
+    private Long idPrecio;
     private String nombrePrecio;
     private BigDecimal precio;
     private String moneda;

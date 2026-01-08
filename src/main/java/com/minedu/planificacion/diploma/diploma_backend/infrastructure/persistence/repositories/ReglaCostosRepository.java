@@ -16,12 +16,12 @@ public class ReglaCostosRepository {
     public Map<String, Object> buscar(UUID idServicio, Integer idNacionalidadTipo, Integer idPrecio) {
         String sql = """
                     select
-                    id_regla_costos,
+                    id_regla_costo,
                     id_servicio,
                     id_nacionalidad_tipo,
                     id_precio,
                     fecha_creacion
-                    from public.regla_costos
+                    from servicios.regla_costos
                     where id_servicio = ? and id_nacionalidad_tipo = ? and id_precio = ?
                 """;
 

@@ -1,5 +1,6 @@
 package com.minedu.planificacion.diploma.diploma_backend.domain.models;
 
+import java.math.BigInteger;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -9,7 +10,7 @@ import lombok.Data;
 @Data
 public class SolicitudesModel {
     private UUID idSolicitud;
-    private Integer idNumeroSolicitud;
+    private BigInteger idNumeroSolicitud;
     private String numeroSolicitud;
     private String cedulaIdentidad;
     private String complemento;
@@ -20,6 +21,5 @@ public class SolicitudesModel {
     private String correoElectronico;
     private String numeroSerieDiploma;
     private String anioEmisionDiploma;
-    private String destinoSolicitud;
     private LocalDateTime fechaCreacion;
 }

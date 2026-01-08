@@ -22,7 +22,7 @@ public class PreciosServiceImpl implements PreciosService {
 
         return listas.stream().map(fila -> {
             PreciosModel model = new PreciosModel();
-            model.setIdPrecio((Integer) fila.get("id_precio"));
+            model.setIdPrecio((Long) fila.get("id_precio"));
             model.setNombrePrecio((String) fila.get("nombre_precio"));
             model.setPrecio((BigDecimal) fila.get("precio"));
             model.setMoneda((String) fila.get("moneda"));

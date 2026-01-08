@@ -22,7 +22,7 @@ public class ServiciosRepository {
                     descripcion,
                     estado_servicio,
                     fecha_creacion
-                    from public.servicios s
+                    from servicios.servicios s
                 """;
 
         return jdbcTemplate.queryForList(sql);

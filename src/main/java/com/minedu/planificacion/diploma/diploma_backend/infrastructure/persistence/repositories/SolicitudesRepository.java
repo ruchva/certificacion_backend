@@ -15,7 +15,7 @@ public class SolicitudesRepository {
 
     public Map<String, Object> insertar(SolicitudesRequest solicitudesRequest) {
         String sql = """
-            insert into public.solicitudes (
+            insert into servicios.solicitudes (
                 cedula_identidad,
                 complemento,
                 fecha_nacimiento,

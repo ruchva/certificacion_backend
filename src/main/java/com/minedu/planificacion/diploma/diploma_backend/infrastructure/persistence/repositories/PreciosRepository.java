@@ -22,7 +22,7 @@ public class PreciosRepository {
             p.moneda_abreviatura as moneda_abreviatura,
             p.descripcion as descripcion,
             P.fecha_creacion as fecha_creacion
-            from public.precios p
+            from servicios.precios p
         """;
 
         return jdbcTemplate.queryForList(sql);

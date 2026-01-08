@@ -24,7 +24,7 @@ public class ServiciosServiceImpl implements ServiciosService {
             ServiciosModel servicio = new ServiciosModel();
             servicio.setIdServicio((UUID) fila.get("id_servicio"));
             servicio.setNombreServicio((String) fila.get("nombre_servicio"));
-            // servicio.setDescripcion((String) fila.get("descripcion"));
+            servicio.setDescripcion((String) fila.get("descripcion"));
             return servicio;
         }).toList();
     }

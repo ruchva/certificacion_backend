@@ -20,11 +20,13 @@ public class DateHelper {
     /**
      * Convierte un objeto (que viene de la BD) a LocalDateTime de forma segura.
      */
-    public static LocalDateTime convertirALocalDateTime(Object obj) {
+    public static LocalDateTime toLocalDateTime(Object obj) {
         if (obj == null)
             return null;
+
         if (obj instanceof java.sql.Timestamp)
             return ((java.sql.Timestamp) obj).toLocalDateTime();
+
         return (LocalDateTime) obj;
     }
 }

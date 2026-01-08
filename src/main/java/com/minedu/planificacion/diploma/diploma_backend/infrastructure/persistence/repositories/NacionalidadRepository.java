@@ -17,7 +17,7 @@ public class NacionalidadRepository {
                     select
                     nt.id_nacionalidad_tipo as id_nacionalidad_tipo,
                     nt.nacionalidad as nacionalidad
-                    from public.nacionalidad_tipo nt
+                    from servicios.nacionalidad_tipo nt
                 """;
 
         return jdbcTemplate.queryForList(sql);
