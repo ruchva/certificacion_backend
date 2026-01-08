@@ -23,6 +23,7 @@ public class NacionalidadTipoServiceImpl implements NacionalidadTipoService {
             NacionalidadTipoModel nacionalidadTipoModel = new NacionalidadTipoModel();
             nacionalidadTipoModel.setIdNacionalidadTipo((Integer) fila.get("id_nacionalidad_tipo"));
             nacionalidadTipoModel.setNacionalidad((String) fila.get("nacionalidad"));
+            nacionalidadTipoModel.setDescripcion((String) fila.get("descripcion"));
             return nacionalidadTipoModel;
         }).toList();
     }

@@ -6,4 +6,5 @@ import lombok.Data;
 public class NacionalidadTipoModel {
     private Integer idNacionalidadTipo;
     private String nacionalidad;
+    private String descripcion;
 }

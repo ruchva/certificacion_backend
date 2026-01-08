@@ -16,7 +16,8 @@ public class NacionalidadRepository {
         String sql = """
                     select
                     nt.id_nacionalidad_tipo as id_nacionalidad_tipo,
-                    nt.nacionalidad as nacionalidad
+                    nt.nacionalidad as nacionalidad,
+                    nt.descripcion as descripcion
                     from servicios.nacionalidad_tipo nt
                 """;
 
