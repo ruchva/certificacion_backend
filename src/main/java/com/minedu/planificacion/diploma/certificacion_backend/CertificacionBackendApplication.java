@@ -12,7 +12,7 @@ import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 
-@OpenAPIDefinition(info = @Info(title = "Backend Diploma", version = "1.0", description = "Documentación de API para generación de diplomas"), security = {
+@OpenAPIDefinition(info = @Info(title = "Backend Certificación Digital", version = "1.0", description = "Documentación de API para certificación digital de diplomas"), security = {
         @SecurityRequirement(name = "bearerAuth")
 })
 @SecurityScheme(name = "bearerAuth", scheme = "bearer", bearerFormat = "JWT", type = SecuritySchemeType.HTTP, in = SecuritySchemeIn.HEADER)
@@ -20,8 +20,8 @@ import io.swagger.v3.oas.annotations.security.SecurityScheme;
 @SpringBootApplication
 @EnableConfigurationProperties
 @EnableScheduling
-public class DiplomaBackendApplication {
+public class CertificacionBackendApplication {
     public static void main(String[] args) {
-        SpringApplication.run(DiplomaBackendApplication.class, args);
+        SpringApplication.run(CertificacionBackendApplication.class, args);
     }
 }
