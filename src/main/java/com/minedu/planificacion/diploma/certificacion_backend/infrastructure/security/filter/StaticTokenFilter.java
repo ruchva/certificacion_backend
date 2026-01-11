@@ -26,6 +26,7 @@ public class StaticTokenFilter extends OncePerRequestFilter {
 
     private static final Logger log = LoggerFactory.getLogger(StaticTokenFilter.class);
 
+    @SuppressWarnings("removal")
     private final AntPathRequestMatcher workerPathMatcher = new AntPathRequestMatcher("/api/worker/**");
     private final String expectedToken;
 

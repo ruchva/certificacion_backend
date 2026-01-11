@@ -39,6 +39,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     @Value("${jwt.refresh.expiration}")
     private long refreshTokenExpiration; // 1 day
 
+    @SuppressWarnings("static-access")
     @Override
     public RefreshTokenEntity crearRefreshToken(UsuarioEntity usuario) {
         // .1 add new RefreshToken field
@@ -50,12 +51,14 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
         return refreshTokenRepository.save(refreshToken);
     }
 
+    @SuppressWarnings("null")
     public RefreshTokenEntity create(String grantID) {
         // .1 add new RefreshToken field from rotation process
         RefreshTokenEntity refreshToken = RefreshTokenEntity.create(grantID, accessTokenExpiration);
         return refreshTokenRepository.save(refreshToken);
     }
 
+    @SuppressWarnings("null")
     @Transactional
     public TokenRefreshResponseImpl createAccessToken(TokenDto datos) {
         logger.info("Iniciando proceso de creación de access token con refresh token {}", datos.getAccessToken());
@@ -106,11 +109,13 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
         return new TokenRefreshResponseImpl(responseData, newRefreshTokenId);
     }
 
+    @SuppressWarnings("null")
     @Override
     public Optional<RefreshTokenEntity> verificarRefreshToken(String refreshTokenId) {
         return refreshTokenRepository.findById(refreshTokenId);
     }
 
+    @SuppressWarnings("null")
     @Override
     public void revocarToken(String refreshTokenId) {
         refreshTokenRepository.findById(refreshTokenId).ifPresent(refreshToken -> {

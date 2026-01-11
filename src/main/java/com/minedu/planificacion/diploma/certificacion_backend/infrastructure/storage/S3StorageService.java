@@ -94,6 +94,7 @@ public class S3StorageService implements StorageService {
         }
     }
 
+    @SuppressWarnings("null")
     @Override
     public String uploadFile(String bucketName, File file, String s3Key) {
         try (S3Client s3Client = createS3Client()) {

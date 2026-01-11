@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
 
 @Service
 public class JwtServiceImpl {
@@ -32,11 +31,11 @@ public class JwtServiceImpl {
 
     public String generateToken(Map<String, Object> extraClaims, UserDetails userDetails) {
         return Jwts.builder()
-                .setClaims(extraClaims)
-                .setSubject(userDetails.getUsername())
-                .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 24)) // 24 hours
-                .signWith(SECRET_KEY, SignatureAlgorithm.HS256)
+                .claims(extraClaims)
+                .subject(userDetails.getUsername())
+                .issuedAt(new Date(System.currentTimeMillis()))
+                .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 24)) // 24 hours
+                .signWith(SECRET_KEY)
                 .compact();
     }
 
@@ -53,10 +52,10 @@ public class JwtServiceImpl {
     // usado por login y refresh tokens
     public String generateToken(Map<String, Object> claims, String subject, Date expiration) {
         return Jwts.builder()
-                .setClaims(claims)
-                .setSubject(subject)
-                .setIssuedAt(new Date())
-                .setExpiration(expiration)
+                .claims(claims)
+                .subject(subject)
+                .issuedAt(new Date())
+                .expiration(expiration)
                 .signWith(SECRET_KEY)
                 .compact();
     }
@@ -64,9 +63,9 @@ public class JwtServiceImpl {
     public boolean validateTokenSignature(String token) {
         try {
             Jwts.parser()
-                    .setSigningKey(SECRET_KEY)
+                    .verifyWith(SECRET_KEY)
                     .build()
-                    .parseClaimsJws(token);
+                    .parseSignedClaims(token);
             return true;
         } catch (Exception e) {
             // errores de firma
@@ -90,10 +89,10 @@ public class JwtServiceImpl {
     private Claims extractAllClaims(String token) {
         return Jwts
                 .parser()
-                .setSigningKey(SECRET_KEY)
+                .verifyWith(SECRET_KEY)
                 .build()
-                .parseClaimsJws(token)
-                .getBody();
+                .parseSignedClaims(token)
+                .getPayload();
     }
 
 }

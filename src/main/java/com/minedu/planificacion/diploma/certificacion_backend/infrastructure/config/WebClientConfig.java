@@ -10,6 +10,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 @Configuration
 public class WebClientConfig {
 
+        @SuppressWarnings("null")
         @Bean("diplomaWebClient")
         WebClient diplomaWebClient(@Value("${api.servicio.diploma.url}") String apiServicioDiplomaUrl) {
                 return WebClient.builder()

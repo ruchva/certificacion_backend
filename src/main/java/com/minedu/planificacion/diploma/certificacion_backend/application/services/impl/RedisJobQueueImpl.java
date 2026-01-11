@@ -98,6 +98,7 @@ public class RedisJobQueueImpl implements InitializingBean {
      * @throws IllegalArgumentException si los parámetros son inválidos
      * @throws RedisJobQueueException   si hay error al encolar
      */
+    @SuppressWarnings("null")
     public String enqueueJob(String type, Object payload) {
         try {
             final String jobId = UUID.randomUUID().toString();
@@ -171,6 +172,7 @@ public class RedisJobQueueImpl implements InitializingBean {
      *
      * @return Mapa con estadísticas por tipo y totales
      */
+    @SuppressWarnings("null")
     public Map<String, Object> getStats() {
         try {
             Set<String> types = redis.opsForSet().members(typesKey());
@@ -224,6 +226,7 @@ public class RedisJobQueueImpl implements InitializingBean {
      * @return Mapa con trabajos por tipo
      * @throws IllegalArgumentException si count es negativo
      */
+    @SuppressWarnings("null")
     public Map<String, Object> getLastJobs(int count) {
         try {
             Set<String> types = redis.opsForSet().members(typesKey());

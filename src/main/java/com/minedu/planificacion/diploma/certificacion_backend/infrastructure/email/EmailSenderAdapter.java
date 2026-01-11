@@ -29,6 +29,7 @@ public class EmailSenderAdapter implements EmailSenderPort {
   /**
    * Envío de correo electrónico en formato HTML de manera asíncrona.
    */
+  @SuppressWarnings("null")
   @Override
   @Async
   public void send(String to, String subject, String body) {

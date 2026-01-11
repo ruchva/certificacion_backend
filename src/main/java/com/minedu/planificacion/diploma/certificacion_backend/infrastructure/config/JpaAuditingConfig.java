@@ -13,6 +13,7 @@ import java.util.Optional;
 @EnableJpaAuditing(auditorAwareRef = "auditorProvider")
 public class JpaAuditingConfig {
 
+  @SuppressWarnings("null")
   @Bean
   public AuditorAware<Long> auditorProvider() {
     return () -> {

@@ -30,6 +30,7 @@ public class PrimaryDataSourceConfig {
         return properties.initializeDataSourceBuilder().build();
     }
 
+    @SuppressWarnings("null")
     @Bean
     @Primary
     public NamedParameterJdbcTemplate namedParameterJdbcTemplate(

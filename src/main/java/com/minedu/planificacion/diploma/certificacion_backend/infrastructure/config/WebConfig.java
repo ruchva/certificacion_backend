@@ -138,13 +138,14 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Bean
     FilterRegistrationBean<CorsFilter> corsFilter() {
+        @SuppressWarnings("null")
         FilterRegistrationBean<CorsFilter> corsBean = new FilterRegistrationBean<>(
                 new CorsFilter(this.configurationSource()));
         corsBean.setOrder(Ordered.HIGHEST_PRECEDENCE);
         return corsBean;
     }
 
-    // ! INTERCEPTOR CASBIN
+    @SuppressWarnings("null")
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(casbinInterceptor)

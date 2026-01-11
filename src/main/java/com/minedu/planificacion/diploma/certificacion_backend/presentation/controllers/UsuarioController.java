@@ -121,6 +121,7 @@ public class UsuarioController {
                                 .build();
         }
 
+        @SuppressWarnings("null")
         @PostMapping
         @PreAuthorize("isAuthenticated()") // Para mayor seguridad, considere @PreAuthorize("hasRole('ADMINISTRADOR')")
         public AuthResponseDto crearUsuario(@RequestBody UsuarioTypeDto usuarioDto) {
@@ -231,6 +232,7 @@ public class UsuarioController {
                 return sb.toString();
         }
 
+        @SuppressWarnings("null")
         @PatchMapping("/cuenta/perfil")
         @PreAuthorize("isAuthenticated()")
         public AuthResponseDto updatePerfilUsuario(Authentication authentication,
@@ -264,6 +266,7 @@ public class UsuarioController {
                                 .build();
         }
 
+        @SuppressWarnings("null")
         @GetMapping("/{id}")
         @PreAuthorize("isAuthenticated()")
         public AuthResponseDto getUsuarioById(@PathVariable Long id) {
@@ -293,6 +296,7 @@ public class UsuarioController {
                                 .build();
         }
 
+        @SuppressWarnings("null")
         @PatchMapping("/{id}")
         @PreAuthorize("isAuthenticated()")
         public AuthResponseDto updateUsuarioById(@PathVariable Long id, @RequestBody UsuarioTypeDto updateDto) {

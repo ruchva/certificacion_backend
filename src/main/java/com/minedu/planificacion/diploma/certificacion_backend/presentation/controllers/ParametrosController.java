@@ -128,6 +128,7 @@ public class ParametrosController {
                                         .build();
                 }
 
+                @SuppressWarnings("null")
                 Optional<ParametroEntity> optionalParametro = parametroRepository.findById(id);
                 if (optionalParametro.isEmpty()) {
                         return AuthResponseDto.builder()
@@ -162,6 +163,7 @@ public class ParametrosController {
                                         .build();
                 }
 
+                @SuppressWarnings("null")
                 Optional<ParametroEntity> optionalParametro = parametroRepository.findById(id);
                 if (optionalParametro.isEmpty()) {
                         return AuthResponseDto.builder()
@@ -193,6 +195,7 @@ public class ParametrosController {
                                         .build();
                 }
 
+                @SuppressWarnings("null")
                 Optional<ParametroEntity> optionalParametro = parametroRepository.findById(id);
                 if (optionalParametro.isEmpty()) {
                         return AuthResponseDto.builder()

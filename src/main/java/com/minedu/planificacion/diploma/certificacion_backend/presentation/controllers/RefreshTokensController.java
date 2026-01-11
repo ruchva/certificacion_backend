@@ -58,6 +58,7 @@ public class RefreshTokensController {
                 .build();
     }
 
+    @SuppressWarnings("null")
     @DeleteMapping("/{id}")
     public String eliminarRefreshToken(@PathVariable String id) {
         refreshTokenRepository.deleteById(id);

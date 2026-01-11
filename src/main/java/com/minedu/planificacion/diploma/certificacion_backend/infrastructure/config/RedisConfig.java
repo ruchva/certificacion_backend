@@ -29,6 +29,7 @@ public class RedisConfig {
     @Value("${spring.data.redis.database:0}")
     private int database;
 
+    @SuppressWarnings("null")
     @Bean
     public RedisConnectionFactory redisConnectionFactory() {
         var standalone = new RedisStandaloneConfiguration(host, port);
@@ -37,6 +38,7 @@ public class RedisConfig {
             standalone.setPassword(password);
         }
 
+        @SuppressWarnings("null")
         var client = LettuceClientConfiguration.builder()
                 .commandTimeout(Duration.ofSeconds(10))
                 .shutdownTimeout(Duration.ofSeconds(5))
@@ -59,6 +61,7 @@ public class RedisConfig {
         return tpl;
     }
 
+    @SuppressWarnings("null")
     @Bean
     public StringRedisTemplate stringRedisTemplate(RedisConnectionFactory cf) {
         return new StringRedisTemplate(cf);

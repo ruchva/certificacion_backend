@@ -60,26 +60,6 @@ public class AuthorizationController {
         private static final String MENSAJE_MODULO_A_ELIMINAR_NO_EXISTE = "El módulo a eliminar no existe.";
         private static final String MENSAJE_MODULO_A_ACTUALIZAR_NO_EXISTE = "El módulo a actualizar no existe.";
         private static final String MENSAJE_MODULO_NO_EXISTE = "El módulo no existe.";
-        /*
-         * - GET /api/autorizacion/permisos
-         * - GET /api/autorizacion/politicas
-         * - POST /api/autorizacion/politicas
-         * - PATCH /api/autorizacion/politicas
-         * - DELETE /api/autorizacion/politicas
-         * - GET /api/autorizacion/modulos
-         * - POST /api/autorizacion/modulos
-         * - DELETE /api/autorizacion/modulos
-         * - PATCH /api/autorizacion/modulos/:id
-         * - PATCH /api/autorizacion/modulos/:id/activacion
-         * - PATCH /api/autorizacion/modulos/:id/inactivacion
-         * - GET /api/autorizacion/roles
-         * - POST /api/autorizacion/roles
-         * - GET /api/autorizacion/roles/todos
-         * - PATCH /api/autorizacion/roles/:id
-         * - PATCH /api/autorizacion/roles/:id/activacion
-         * - PATCH /api/autorizacion/roles/:id/inactivacion
-         */
-
         private final CasbinRuleRepository casbinRuleRepository;
         private final RolRepository rolRepository;
         private final ModuloRepository moduloRepository;
@@ -122,6 +102,7 @@ public class AuthorizationController {
                                 .build();
         }
 
+        @SuppressWarnings("null")
         @PostMapping("/politicas")
         @PreAuthorize("isAuthenticated()")
         public ResponseEntity<AuthResponseDto> crearPolitica(@RequestBody CasbinRuleEntity nuevaRegla) {
@@ -136,6 +117,7 @@ public class AuthorizationController {
                 return new ResponseEntity<>(response, HttpStatus.CREATED);
         }
 
+        @SuppressWarnings("null")
         @PatchMapping("/politicas")
         @PreAuthorize("isAuthenticated()")
         public ResponseEntity<AuthResponseDto> actualizarPolitica(@RequestBody CasbinRuleEntity reglaActualizada) {
@@ -157,6 +139,7 @@ public class AuthorizationController {
                 return new ResponseEntity<>(response, HttpStatus.OK);
         }
 
+        @SuppressWarnings("null")
         @DeleteMapping("/politicas/{id}")
         @PreAuthorize("isAuthenticated()")
         public ResponseEntity<AuthResponseDto> eliminarPolitica(@PathVariable Long id) {
@@ -224,6 +207,7 @@ public class AuthorizationController {
                                 .build();
         }
 
+        @SuppressWarnings("null")
         @PostMapping("/modulos")
         @PreAuthorize("isAuthenticated()")
         public ResponseEntity<AuthResponseDto> crearModulo(@RequestBody ModuloEntity nuevoModulo) {
@@ -250,6 +234,7 @@ public class AuthorizationController {
                 return new ResponseEntity<>(response, HttpStatus.CREATED);
         }
 
+        @SuppressWarnings("null")
         @DeleteMapping("/modulos/{id}")
         @PreAuthorize("isAuthenticated()")
         public ResponseEntity<AuthResponseDto> eliminarModulo(@PathVariable Long id) {
@@ -270,6 +255,7 @@ public class AuthorizationController {
                 return new ResponseEntity<>(response, HttpStatus.OK);
         }
 
+        @SuppressWarnings("null")
         @PatchMapping("/modulos/{id}")
         @PreAuthorize("isAuthenticated()")
         public ResponseEntity<AuthResponseDto> actualizarModulo(@PathVariable Long id,
@@ -330,6 +316,7 @@ public class AuthorizationController {
                 return cambiarEstadoModulo(id, EstadoEntity.INACTIVO);
         }
 
+        @SuppressWarnings("null")
         private ResponseEntity<AuthResponseDto> cambiarEstadoModulo(Long id, EstadoEntity nuevoEstado) {
                 Optional<ModuloEntity> moduloOptional = moduloRepository.findById(id);
 
@@ -377,6 +364,7 @@ public class AuthorizationController {
                                 .build();
         }
 
+        @SuppressWarnings("null")
         @PostMapping("/roles")
         @PreAuthorize("isAuthenticated()")
         public ResponseEntity<AuthResponseDto> crearRol(@RequestBody RolEntity nuevoRol) {
@@ -417,6 +405,7 @@ public class AuthorizationController {
                                 .build();
         }
 
+        @SuppressWarnings("null")
         @PatchMapping("/roles/{id}")
         @PreAuthorize("isAuthenticated()")
         public ResponseEntity<AuthResponseDto> actualizarRol(@PathVariable Long id,
@@ -461,6 +450,7 @@ public class AuthorizationController {
                 return cambiarEstadoRol(id, EstadoEntity.INACTIVO);
         }
 
+        @SuppressWarnings("null")
         private ResponseEntity<AuthResponseDto> cambiarEstadoRol(Long id, EstadoEntity nuevoEstado) {
                 Optional<RolEntity> rolOptional = rolRepository.findById(id);
 

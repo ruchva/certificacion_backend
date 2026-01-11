@@ -34,6 +34,7 @@ public class SoftkeyTokenServiceImpl implements SoftkeyTokenService {
     @Value("${app.tokens.bucket:tokens}")
     private String tokensBucket;
 
+    @SuppressWarnings("null")
     @Override
     @Transactional
     public SoftkeyTokenModel subirToken(String username, Integer idDepartamento, MultipartFile archivo) {

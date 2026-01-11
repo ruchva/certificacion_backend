@@ -38,6 +38,7 @@ public class NotificacionesServiceImpl implements NotificacionesService {
     return repo.countByUsuarioIdAndLeidaFalse(usuarioId);
   }
 
+  @SuppressWarnings("null")
   @Override
   public void marcarComoLeida(Long id) {
     repo.findById(id).ifPresent(n -> {

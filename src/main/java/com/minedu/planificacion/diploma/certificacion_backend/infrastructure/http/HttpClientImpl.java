@@ -6,8 +6,6 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -25,7 +23,6 @@ public class HttpClientImpl implements HttpService {
     private final AppConfig appConfig;
     private final HttpClient client;
     private final ObjectMapper mapper;
-    private static final Logger logger = LoggerFactory.getLogger(HttpClientImpl.class);
 
     public HttpClientImpl(AppConfig appConfig) {
         this.appConfig = appConfig;
