@@ -10,18 +10,20 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class TramitesSolicitudesRepository {
-    @Autowired
+     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    public Map<String, Object> insertar(UUID idSolicitud, BigInteger idReglaCostos) {
+    public Map<String, Object> insertar(UUID idSolicitud, BigInteger idReglaCostos, String codigoSolicitud) {
         String sql = """
-                    insert into servicios.tramites (id_solicitud, id_regla_costo)
-                    values (?, ?) returning id_tramite, id_solicitud, id_regla_costo
-                """;
+            insert into servicios.tramites (id_solicitud, id_regla_costo, codigo_solicitud)
+            values (?, ?, ?) returning id_tramite, id_solicitud, id_regla_costo
+        """;
 
         return jdbcTemplate.queryForMap(
-                sql,
-                idSolicitud,
-                idReglaCostos);
+            sql,
+            idSolicitud,
+            idReglaCostos,
+            codigoSolicitud
+        );
     }
 }

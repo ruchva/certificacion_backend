@@ -3,6 +3,8 @@ package com.minedu.planificacion.diploma.certificacion_backend.domain.models;
 import java.math.BigInteger;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import lombok.Data;
@@ -22,4 +24,5 @@ public class SolicitudesModel {
     private String numeroSerieDiploma;
     private String anioEmisionDiploma;
     private LocalDateTime fechaCreacion;
+    private List<Map<String, Object>> listaRegistro;
 }

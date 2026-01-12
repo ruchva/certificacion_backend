@@ -1,6 +1,7 @@
 package com.minedu.planificacion.diploma.certificacion_backend.application.services.impl;
 
 import java.math.BigInteger;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -10,8 +11,11 @@ import org.springframework.stereotype.Service;
 import com.minedu.planificacion.diploma.certificacion_backend.application.services.SolicitudesService;
 import com.minedu.planificacion.diploma.certificacion_backend.domain.models.SolicitudesModel;
 import com.minedu.planificacion.diploma.certificacion_backend.helpers.DateHelper;
+import com.minedu.planificacion.diploma.certificacion_backend.helpers.GeneradorCodigo;
 import com.minedu.planificacion.diploma.certificacion_backend.infrastructure.persistence.repositories.ReglaCostosRepository;
 import com.minedu.planificacion.diploma.certificacion_backend.infrastructure.persistence.repositories.SolicitudesRepository;
+import com.minedu.planificacion.diploma.certificacion_backend.infrastructure.persistence.repositories.SolicitudesServiciosListaRepository;
+import com.minedu.planificacion.diploma.certificacion_backend.infrastructure.persistence.repositories.SolicitudesVerificacionRepository;
 import com.minedu.planificacion.diploma.certificacion_backend.infrastructure.persistence.repositories.TramitesSolicitudesRepository;
 import com.minedu.planificacion.diploma.certificacion_backend.presentation.requests.CantidadRequest;
 import com.minedu.planificacion.diploma.certificacion_backend.presentation.requests.SolicitudesRequest;
@@ -26,19 +30,47 @@ public class SolicitudesServiceImpl implements SolicitudesService {
 
     @Autowired
     private TramitesSolicitudesRepository tramitesSolicitudesRepository;
+    
+    @Autowired
+    private SolicitudesVerificacionRepository solicitudesVerificacionRepository;
+    
+    @Autowired
+    private SolicitudesServiciosListaRepository solicitudesServiciosListaRepository;
 
     @Override
     public SolicitudesModel insertar(SolicitudesRequest solicitudesRequest) {
+        Boolean resutlado = solicitudesVerificacionRepository.verificar(
+            solicitudesRequest.getCedulaIdentidad(),
+            solicitudesRequest.getFechaNacimiento(),
+            solicitudesRequest.getNombres(),
+            solicitudesRequest.getPrimerApellido(),
+            solicitudesRequest.getSegundoApellido(),
+            solicitudesRequest.getAnioEmisionDiploma()
+        );
+
+        if (!resutlado) {
+            throw new RuntimeException("Los datos ingresados no coinciden con nuestros registros.");
+        }
+
         Map<String, Object> solicitudRegistro = solicitudesRepository.insertar(solicitudesRequest);
+        String codigoTramite = GeneradorCodigo.generarCodigo(9);
 
         for (CantidadRequest cantidad : solicitudesRequest.getCantidad()) {
             Map<String, Object> idRegla = reglaCostosRepository.buscar(
-                    cantidad.getIdServicio(),
-                    cantidad.getIdNacionalidadTipo(),
-                    cantidad.getIdPrecio());
+                cantidad.getIdServicio(),
+                cantidad.getIdNacionalidadTipo(),
+                cantidad.getIdPrecio()
+            );
+
             BigInteger idReglaCostos = new BigInteger(idRegla.get("id_regla_costo").toString());
-            tramitesSolicitudesRepository.insertar((UUID) solicitudRegistro.get("id_solicitud"), idReglaCostos);
+            tramitesSolicitudesRepository.insertar(
+                (UUID) solicitudRegistro.get("id_solicitud"),
+                idReglaCostos,
+                codigoTramite
+            );
         }
+
+        List<Map<String, Object>> listaRegistro = solicitudesServiciosListaRepository.buscar(codigoTramite);
 
         SolicitudesModel solicitud = new SolicitudesModel();
         solicitud.setIdSolicitud((UUID) solicitudRegistro.get("id_solicitud"));
@@ -53,7 +85,7 @@ public class SolicitudesServiceImpl implements SolicitudesService {
         solicitud.setCorreoElectronico((String) solicitudRegistro.get("correo_electronico"));
         solicitud.setNumeroSerieDiploma((String) solicitudRegistro.get("numero_serie_diploma"));
         solicitud.setAnioEmisionDiploma((String) solicitudRegistro.get("anio_emision_diploma"));
-        // solicitud.setFechaCreacion(DateHelper.toLocalDateTime(solicitudRegistro.get("fecha_creacion")));
+        solicitud.setListaRegistro(listaRegistro);
         return solicitud;
     }
 }
