@@ -1,16 +1,17 @@
 package com.minedu.planificacion.diploma.certificacion_backend.application.services.impl;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.minedu.planificacion.diploma.certificacion_backend.application.services.SolicitudesVerificarService;
 import com.minedu.planificacion.diploma.certificacion_backend.infrastructure.persistence.repositories.SolicitudesVerificacionRepository;
 import com.minedu.planificacion.diploma.certificacion_backend.presentation.requests.SolicitudesRequest;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class SolicitudesVerificarServiceImpl implements SolicitudesVerificarService {
-    @Autowired
-    private SolicitudesVerificacionRepository solicitudesVerificacionRepository;
+    private final SolicitudesVerificacionRepository solicitudesVerificacionRepository;
 
     @Override
     public Boolean verificar(SolicitudesRequest solicitudesRequest) {
