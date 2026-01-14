@@ -3,6 +3,7 @@ package com.minedu.planificacion.diploma.certificacion_backend.presentation.cont
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,10 +30,10 @@ public class SolicitudesController {
         return ResponseEntity.ok(ResponseModel.exito("solicitud registrada", solicitudesService.insertar(solicitudesRequest)));
     }
 
-    // @PostMapping("/{codigoSolicitud}")
-    // public ResponseEntity<ResponseModel<SolicitudesModel>> verSolicitud(
-
-    // ) {
-    //     return ResponseEntity.ok(ResponseModel.exito("solicitud registrada", solicitudesService.insertar(solicitudesRequest)));
-    // }
+    @GetMapping("/{codigoSolicitud}")
+    public ResponseEntity<ResponseModel<SolicitudesModel>> verSolicitud(
+        @PathVariable String codigoSolicitud
+    ) {
+        return ResponseEntity.ok(ResponseModel.exito("solicitud registrada", solicitudesService.verSolicitud(codigoSolicitud)));
+    }
 }

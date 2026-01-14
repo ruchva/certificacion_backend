@@ -41,7 +41,7 @@ public class PreciosController {
 		return ResponseEntity.ok(ResponseModel.exito("lista de servicios", preciosService.crear(request)));
 	}
 
-	@PutMapping("")
+	@PutMapping("/{id}")
 	public ResponseEntity<ResponseModel<PreciosModel>> actualzar(
 		@Positive(message = "El ID debe ser un número positivo")
         @PathVariable Long id,
@@ -50,7 +50,7 @@ public class PreciosController {
 		return ResponseEntity.ok(ResponseModel.exito("lista de servicios", preciosService.actualizar(id, request)));
 	}
 
-	@DeleteMapping("")
+	@DeleteMapping("/{id}")
 	public ResponseEntity<ResponseModel<PreciosModel>> eliminar(
 		@Positive(message = "El ID debe ser un número positivo")
         @PathVariable Long id

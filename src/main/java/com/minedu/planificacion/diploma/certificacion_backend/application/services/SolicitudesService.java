@@ -5,4 +5,5 @@ import com.minedu.planificacion.diploma.certificacion_backend.presentation.reque
 
 public interface SolicitudesService {
     SolicitudesModel insertar(SolicitudesRequest solicitudesRequest);
+    SolicitudesModel verSolicitud(String codigoSolicitud);
 }

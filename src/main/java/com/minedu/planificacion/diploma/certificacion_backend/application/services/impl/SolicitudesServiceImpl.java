@@ -76,6 +76,31 @@ public class SolicitudesServiceImpl implements SolicitudesService {
         SolicitudesModel solicitud = new SolicitudesModel();
         solicitud.setIdSolicitud((UUID) solicitudRegistro.get("id_solicitud"));
         solicitud.setIdNumeroSolicitud(new BigInteger(solicitudRegistro.get("id_numero_solicitud").toString()));
+        solicitud.setCodigoSolicitud((String) solicitudRegistro.get("codigo_solicitud"));
+        solicitud.setNumeroSolicitud((String) solicitudRegistro.get("numero_solicitud"));
+        solicitud.setCedulaIdentidad((String) solicitudRegistro.get("cedula_identidad"));
+        solicitud.setComplemento((String) solicitudRegistro.get("complemento"));
+        solicitud.setFechaNacimiento(DateHelper.toLocalDate(solicitudRegistro.get("fecha_nacimiento")));
+        solicitud.setNombres((String) solicitudRegistro.get("nombres"));
+        solicitud.setPrimerApellido((String) solicitudRegistro.get("primer_apellido"));
+        solicitud.setSegundoApellido((String) solicitudRegistro.get("segundo_apellido"));
+        solicitud.setCorreoElectronico((String) solicitudRegistro.get("correo_electronico"));
+        solicitud.setNumeroSerieDiploma((String) solicitudRegistro.get("numero_serie_diploma"));
+        solicitud.setAnioEmisionDiploma((String) solicitudRegistro.get("anio_emision_diploma"));
+        solicitud.setListaRegistro(listaRegistro);
+        return solicitud;
+    }
+
+    @Override
+    public SolicitudesModel verSolicitud(String codigoSolicitud) {
+        Map<String, Object> solicitudRegistro = solicitudesServiciosListaRepository.verInformacionSolicitud(codigoSolicitud);
+
+        List<Map<String, Object>> listaRegistro = solicitudesServiciosListaRepository.buscarCodigoSolicitud(codigoSolicitud);
+
+        SolicitudesModel solicitud = new SolicitudesModel();
+        solicitud.setIdSolicitud((UUID) solicitudRegistro.get("id_solicitud"));
+        solicitud.setIdNumeroSolicitud(new BigInteger(solicitudRegistro.get("id_numero_solicitud").toString()));
+        solicitud.setCodigoSolicitud((String) solicitudRegistro.get("codigo_solicitud"));
         solicitud.setNumeroSolicitud((String) solicitudRegistro.get("numero_solicitud"));
         solicitud.setCedulaIdentidad((String) solicitudRegistro.get("cedula_identidad"));
         solicitud.setComplemento((String) solicitudRegistro.get("complemento"));
