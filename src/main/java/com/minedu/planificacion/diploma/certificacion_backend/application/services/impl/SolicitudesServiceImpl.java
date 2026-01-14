@@ -20,22 +20,16 @@ import com.minedu.planificacion.diploma.certificacion_backend.infrastructure.per
 import com.minedu.planificacion.diploma.certificacion_backend.presentation.requests.CantidadRequest;
 import com.minedu.planificacion.diploma.certificacion_backend.presentation.requests.SolicitudesRequest;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class SolicitudesServiceImpl implements SolicitudesService {
-    @Autowired
-    private SolicitudesRepository solicitudesRepository;
-
-    @Autowired
-    private ReglaCostosRepository reglaCostosRepository;
-
-    @Autowired
-    private TramitesSolicitudesRepository tramitesSolicitudesRepository;
-    
-    @Autowired
-    private SolicitudesVerificacionRepository solicitudesVerificacionRepository;
-    
-    @Autowired
-    private SolicitudesServiciosListaRepository solicitudesServiciosListaRepository;
+    private final SolicitudesRepository solicitudesRepository;
+    private final ReglaCostosRepository reglaCostosRepository;
+    private final TramitesSolicitudesRepository tramitesSolicitudesRepository;
+    private final SolicitudesVerificacionRepository solicitudesVerificacionRepository;
+    private final SolicitudesServiciosListaRepository solicitudesServiciosListaRepository;
 
     @Override
     public SolicitudesModel insertar(SolicitudesRequest solicitudesRequest) {
@@ -51,6 +45,17 @@ public class SolicitudesServiceImpl implements SolicitudesService {
         if (!resutlado) {
             throw new RuntimeException("Los datos ingresados no coinciden con nuestros registros.");
         }
+
+        Map<String, Object> busqueda = solicitudesVerificacionRepository.buscar(
+            solicitudesRequest.getCedulaIdentidad(),
+            solicitudesRequest.getFechaNacimiento(),
+            solicitudesRequest.getNombres(),
+            solicitudesRequest.getPrimerApellido(),
+            solicitudesRequest.getSegundoApellido(),
+            solicitudesRequest.getAnioEmisionDiploma()
+        );
+
+        System.out.println(busqueda.get("codigo_departamento"));
 
         Map<String, Object> solicitudRegistro = solicitudesRepository.insertar(solicitudesRequest, GeneradorCodigo.generarCodigo(9));
         String codigoTramite = GeneradorCodigo.generarCodigo(9);
