@@ -13,6 +13,7 @@ import lombok.Data;
 public class SolicitudesModel {
     private UUID idSolicitud;
     private BigInteger idNumeroSolicitud;
+    private String codigoSolicitud;
     private String numeroSolicitud;
     private String cedulaIdentidad;
     private String complemento;
