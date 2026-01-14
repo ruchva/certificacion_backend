@@ -33,4 +33,28 @@ public class PreciosController {
 	public ResponseEntity<ResponseModel<List<PreciosModel>>> listaServicios() {
 		return ResponseEntity.ok(ResponseModel.exito("lista de servicios", preciosService.listaPrecios()));
 	}
+
+	@PostMapping("")
+	public ResponseEntity<ResponseModel<PreciosModel>> crear(
+		@Valid @RequestBody PreciosInsertRequest request
+	) {
+		return ResponseEntity.ok(ResponseModel.exito("lista de servicios", preciosService.crear(request)));
+	}
+
+	@PutMapping("")
+	public ResponseEntity<ResponseModel<PreciosModel>> actualzar(
+		@Positive(message = "El ID debe ser un número positivo")
+        @PathVariable Long id,
+        @Valid @RequestBody PreciosInsertRequest request
+	) {
+		return ResponseEntity.ok(ResponseModel.exito("lista de servicios", preciosService.actualizar(id, request)));
+	}
+
+	@DeleteMapping("")
+	public ResponseEntity<ResponseModel<PreciosModel>> eliminar(
+		@Positive(message = "El ID debe ser un número positivo")
+        @PathVariable Long id
+	) {
+		return ResponseEntity.ok(ResponseModel.exito("lista de servicios", preciosService.eliminar(id)));
+	}
 }
