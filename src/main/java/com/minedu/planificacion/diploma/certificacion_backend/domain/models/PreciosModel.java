@@ -12,4 +12,5 @@ public class PreciosModel {
     private String moneda;
     private String monedaAbreviatura;
     private String descripcion;
+    private Boolean estado;
 }

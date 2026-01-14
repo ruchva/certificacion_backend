@@ -52,7 +52,7 @@ public class SolicitudesServiceImpl implements SolicitudesService {
             throw new RuntimeException("Los datos ingresados no coinciden con nuestros registros.");
         }
 
-        Map<String, Object> solicitudRegistro = solicitudesRepository.insertar(solicitudesRequest);
+        Map<String, Object> solicitudRegistro = solicitudesRepository.insertar(solicitudesRequest, GeneradorCodigo.generarCodigo(9));
         String codigoTramite = GeneradorCodigo.generarCodigo(9);
 
         for (CantidadRequest cantidad : solicitudesRequest.getCantidad()) {
@@ -63,6 +63,7 @@ public class SolicitudesServiceImpl implements SolicitudesService {
             );
 
             BigInteger idReglaCostos = new BigInteger(idRegla.get("id_regla_costo").toString());
+
             tramitesSolicitudesRepository.insertar(
                 (UUID) solicitudRegistro.get("id_solicitud"),
                 idReglaCostos,

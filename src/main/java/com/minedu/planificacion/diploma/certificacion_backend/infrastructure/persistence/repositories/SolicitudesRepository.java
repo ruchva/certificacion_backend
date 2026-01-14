@@ -13,7 +13,7 @@ public class SolicitudesRepository {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    public Map<String, Object> insertar(SolicitudesRequest solicitudesRequest) {
+    public Map<String, Object> insertar(SolicitudesRequest solicitudesRequest, String codigoSolicitud) {
         String sql = """
                     insert into servicios.solicitudes (
                         cedula_identidad,
@@ -24,8 +24,9 @@ public class SolicitudesRepository {
                         segundo_apellido,
                         correo_electronico,
                         numero_serie_diploma,
-                        anio_emision_diploma
-                    ) values (?, ?, ?, ?, ?, ?, ?, ?, ?) returning
+                        anio_emision_diploma,
+                        codigo_solicitud
+                    ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) returning
                     id_solicitud,
                     id_numero_solicitud,
                     numero_solicitud,
@@ -37,7 +38,8 @@ public class SolicitudesRepository {
                     segundo_apellido,
                     correo_electronico,
                     numero_serie_diploma,
-                    anio_emision_diploma
+                    anio_emision_diploma,
+                    codigo_solicitud
                 """;
 
         return jdbcTemplate.queryForMap(
@@ -50,6 +52,8 @@ public class SolicitudesRepository {
                 solicitudesRequest.getSegundoApellido(),
                 solicitudesRequest.getCorreoElectronico(),
                 solicitudesRequest.getNumeroSerieDiploma(),
-                solicitudesRequest.getAnioEmisionDiploma());
+                solicitudesRequest.getAnioEmisionDiploma(),
+                codigoSolicitud
+            );
     }
 }
