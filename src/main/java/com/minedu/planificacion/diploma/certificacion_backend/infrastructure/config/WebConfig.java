@@ -90,7 +90,9 @@ public class WebConfig implements WebMvcConfigurer {
                         "/api/servicios",
                         "/api/nacionalidad-tipo",
                         "/api/precios",
-                        "/api/solicitudes")
+                        "/api/solicitudes",
+                        "/api/solicitudes/verificar"
+                    )
                 .permitAll()
                 // * endpoints del worker, protegido por token estático
                 .requestMatchers("/api/worker/**").hasAuthority("ROLE_WORKER")
@@ -158,6 +160,8 @@ public class WebConfig implements WebMvcConfigurer {
                         "/api/servicios",
                         "/api/nacionalidad-tipo",
                         "/api/precios",
-                        "/api/solicitudes");// * excluye publicos
+                        "/api/solicitudes",
+                        "/api/solicitudes/verificar"
+                    );// * excluye publicos
     }
 }

@@ -24,9 +24,7 @@ public class SolicitudesController {
     private SolicitudesService solicitudesService;
 
     @PostMapping("")
-    public ResponseEntity<ResponseModel<SolicitudesModel>> crearSolicitud(
-            @RequestBody SolicitudesRequest solicitudesRequest) {
-        return ResponseEntity
-                .ok(ResponseModel.exito("solicitud registrada", solicitudesService.insertar(solicitudesRequest)));
+    public ResponseEntity<ResponseModel<SolicitudesModel>> crearSolicitud(@RequestBody SolicitudesRequest solicitudesRequest) {
+        return ResponseEntity.ok(ResponseModel.exito("solicitud registrada", solicitudesService.insertar(solicitudesRequest)));
     }
 }
