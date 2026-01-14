@@ -1,128 +1,128 @@
-stages:
-  - build-sonar
-  - build
-  - docker-build
-  - deploy
+# stages:
+#   - build-sonar
+#   - build
+#   - docker-build
+#   - deploy
 
-variables:
-  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
-  # ACTUALIZADO: Nueva ruta del proyecto
-  IMAGE_BASE: "registry.gitlab.com/certificaciones-minedu/certificacion_backend"
-  IMAGE_NAME: "$IMAGE_BASE:$CI_COMMIT_REF_SLUG"
-  CONTAINER_NAME: "certificacion-backend" # Nombre sugerido más genérico
-  HOST_PORT: "3001"
-  CONTAINER_PORT: "3001"
-  SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
-  GIT_DEPTH: "0"
-  DOCKER_TLS_CERTDIR: ""
-  # Asegúrate de que SSH_IP_DEVELOP esté configurada en Settings > CI/CD > Variables
+# variables:
+#   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+#   # ACTUALIZADO: Nueva ruta del proyecto
+#   IMAGE_BASE: "registry.gitlab.com/certificaciones-minedu/certificacion_backend"
+#   IMAGE_NAME: "$IMAGE_BASE:$CI_COMMIT_REF_SLUG"
+#   CONTAINER_NAME: "certificacion-backend" # Nombre sugerido más genérico
+#   HOST_PORT: "3001"
+#   CONTAINER_PORT: "3001"
+#   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+#   GIT_DEPTH: "0"
+#   DOCKER_TLS_CERTDIR: ""
+#   # Asegúrate de que SSH_IP_DEVELOP esté configurada en Settings > CI/CD > Variables
 
-workflow:
-  rules:
-    - if: $CI_COMMIT_TAG
-      when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == "push"
-      when: never
-    - if: $CI_COMMIT_BRANCH
+# workflow:
+#   rules:
+#     - if: $CI_COMMIT_TAG
+#       when: never
+#     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+#     - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == "push"
+#       when: never
+#     - if: $CI_COMMIT_BRANCH
 
-build-sonar:
-  image: maven:3.9.10-eclipse-temurin-21
-  stage: build-sonar
-  cache:
-    policy: pull-push
-    key: "sonar-cache-$CI_COMMIT_REF_SLUG"
-    paths:
-      - "${SONAR_USER_HOME}/cache"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "develop"'
-      when: on_success
-    - when: never
-  script: 
-    - echo "Ejecutando Sonar para el nuevo proyecto certificacion_backend"
-    # mvn verify sonar:sonar -Dsonar.projectKey=certificacion_backend ...
-  tags:
-    - docker
-  allow_failure: true
+# build-sonar:
+#   image: maven:3.9.10-eclipse-temurin-21
+#   stage: build-sonar
+#   cache:
+#     policy: pull-push
+#     key: "sonar-cache-$CI_COMMIT_REF_SLUG"
+#     paths:
+#       - "${SONAR_USER_HOME}/cache"
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "develop"'
+#       when: on_success
+#     - when: never
+#   script: 
+#     - echo "Ejecutando Sonar para el nuevo proyecto certificacion_backend"
+#     # mvn verify sonar:sonar -Dsonar.projectKey=certificacion_backend ...
+#   tags:
+#     - docker
+#   allow_failure: true
 
-build:
-  stage: build
-  image: maven:3.9.10-eclipse-temurin-21
-  script:
-    - |
-      if [ "$CI_PIPELINE_SOURCE" = "web" ]; then
-        echo "Skip manual execution"
-        exit 0
-      fi
-      mvn clean package -DskipTests
-  artifacts:
-    paths:
-      - target/*.jar
-    expire_in: 1 week
-  tags:
-    - docker
+# build:
+#   stage: build
+#   image: maven:3.9.10-eclipse-temurin-21
+#   script:
+#     - |
+#       if [ "$CI_PIPELINE_SOURCE" = "web" ]; then
+#         echo "Skip manual execution"
+#         exit 0
+#       fi
+#       mvn clean package -DskipTests
+#   artifacts:
+#     paths:
+#       - target/*.jar
+#     expire_in: 1 week
+#   tags:
+#     - docker
 
-docker-build:
-  stage: docker-build
-  image: docker:latest
-  dependencies:
-    - build
-  services:
-    - docker:dind
-  script:
-    # Modificamos el Dockerfile para que el nombre sea consistente con el nuevo proyecto
-    - sed -i "s|=diploma-backend|=certificacion-backend-$CI_COMMIT_REF_SLUG|" Dockerfile
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
-    - docker build -t $IMAGE_NAME .
-    - docker push $IMAGE_NAME
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: never
-    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "main"'
-      when: on_success
-    - when: manual
-  tags:
-    - docker
+# docker-build:
+#   stage: docker-build
+#   image: docker:latest
+#   dependencies:
+#     - build
+#   services:
+#     - docker:dind
+#   script:
+#     # Modificamos el Dockerfile para que el nombre sea consistente con el nuevo proyecto
+#     - sed -i "s|=diploma-backend|=certificacion-backend-$CI_COMMIT_REF_SLUG|" Dockerfile
+#     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+#     - docker build -t $IMAGE_NAME .
+#     - docker push $IMAGE_NAME
+#   rules:
+#     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+#       when: never
+#     - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "main"'
+#       when: on_success
+#     - when: manual
+#   tags:
+#     - docker
 
-deploy:
-  stage: deploy
-  image: alpine:3.18
-  dependencies:
-    - docker-build
-  before_script:
-    - apk add --no-cache openssh gettext
-    - echo "$SSH_PRIVATE_KEY" > /tmp/id_rsa
-    - chmod 600 /tmp/id_rsa
-    - ssh-keyscan -H $SSH_IP_DEVELOP >> /tmp/known_hosts
-  script:
-    # Creamos el archivo de propiedades desde la variable de GitLab
-    - echo "$ENV_PROPERTIES" > application.properties 
-    - envsubst < docker/deploy.sh > deploy.sh
-    - envsubst < docker/docker-compose.yml > docker-compose.yml
+# deploy:
+#   stage: deploy
+#   image: alpine:3.18
+#   dependencies:
+#     - docker-build
+#   before_script:
+#     - apk add --no-cache openssh gettext
+#     - echo "$SSH_PRIVATE_KEY" > /tmp/id_rsa
+#     - chmod 600 /tmp/id_rsa
+#     - ssh-keyscan -H $SSH_IP_DEVELOP >> /tmp/known_hosts
+#   script:
+#     # Creamos el archivo de propiedades desde la variable de GitLab
+#     - echo "$ENV_PROPERTIES" > application.properties 
+#     - envsubst < docker/deploy.sh > deploy.sh
+#     - envsubst < docker/docker-compose.yml > docker-compose.yml
     
-    # Directorio de destino actualizado en el servidor (opcional cambiar la carpeta)
-    - DEPLOY_DIR="certificacion-backend"
-    - ssh -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts deployer@$SSH_IP_DEVELOP "mkdir -p $DEPLOY_DIR/config"
+#     # Directorio de destino actualizado en el servidor (opcional cambiar la carpeta)
+#     - DEPLOY_DIR="certificacion-backend"
+#     - ssh -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts deployer@$SSH_IP_DEVELOP "mkdir -p $DEPLOY_DIR/config"
     
-    - scp -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts deploy.sh docker-compose.yml deployer@$SSH_IP_DEVELOP:$DEPLOY_DIR/
-    - scp -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts src/main/resources/model.conf src/main/resources/policy.csv docker/minedu.crt deployer@$SSH_IP_DEVELOP:$DEPLOY_DIR/config/
-    - scp -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts application.properties deployer@$SSH_IP_DEVELOP:$DEPLOY_DIR/config/
+#     - scp -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts deploy.sh docker-compose.yml deployer@$SSH_IP_DEVELOP:$DEPLOY_DIR/
+#     - scp -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts src/main/resources/model.conf src/main/resources/policy.csv docker/minedu.crt deployer@$SSH_IP_DEVELOP:$DEPLOY_DIR/config/
+#     - scp -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts application.properties deployer@$SSH_IP_DEVELOP:$DEPLOY_DIR/config/
 
-    - |
-      ssh -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts deployer@$SSH_IP_DEVELOP << EOF
-        cd $DEPLOY_DIR
-        chmod +x deploy.sh
-        ./deploy.sh
-        rm -f ./deploy.sh
-      EOF
-  after_script:
-    - rm -f /tmp/id_rsa
-  environment:
-    name: $CI_COMMIT_REF_NAME
-    url: https://$CI_COMMIT_REF_NAME.certificaciones.minedu.gob.bo
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "main"'
-      when: on_success
-    - when: never
-  tags:
-    - docker
+#     - |
+#       ssh -i /tmp/id_rsa -o UserKnownHostsFile=/tmp/known_hosts deployer@$SSH_IP_DEVELOP << EOF
+#         cd $DEPLOY_DIR
+#         chmod +x deploy.sh
+#         ./deploy.sh
+#         rm -f ./deploy.sh
+#       EOF
+#   after_script:
+#     - rm -f /tmp/id_rsa
+#   environment:
+#     name: $CI_COMMIT_REF_NAME
+#     url: https://$CI_COMMIT_REF_NAME.certificaciones.minedu.gob.bo
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "main"'
+#       when: on_success
+#     - when: never
+#   tags:
+#     - docker
