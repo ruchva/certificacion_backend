@@ -1,6 +1,7 @@
 package com.minedu.planificacion.diploma.certificacion_backend.infrastructure.config;
 
 import org.springframework.context.annotation.Configuration;
+import org.springframework.lang.NonNull;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
 import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
@@ -11,7 +12,7 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
-    public void configureMessageBroker(MessageBrokerRegistry config) {
+    public void configureMessageBroker(@NonNull MessageBrokerRegistry config) {
         // Prefijo para los destinos de mensajes que vienen del servidor al cliente
         // (notificaciones)
         config.enableSimpleBroker("/topic");
@@ -20,7 +21,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     }
 
     @Override
-    public void registerStompEndpoints(StompEndpointRegistry registry) {
+    public void registerStompEndpoints(@NonNull StompEndpointRegistry registry) {
         // Endpoint para que los clientes se conecten al servidor WebSocket
         registry.addEndpoint("/ws-diplomas")
                 .setAllowedOriginPatterns("*") // Permite conexiones de cualquier origen

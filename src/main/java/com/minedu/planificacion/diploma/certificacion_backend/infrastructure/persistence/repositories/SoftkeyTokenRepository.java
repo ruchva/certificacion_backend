@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 
 import com.minedu.planificacion.diploma.certificacion_backend.domain.models.SoftkeyTokenModel;
 
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
 @Repository
@@ -56,8 +57,9 @@ public class SoftkeyTokenRepository {
     }
 
     private static class SoftkeyTokenRowMapper implements RowMapper<SoftkeyTokenModel> {
+        @SuppressWarnings("null")
         @Override
-        public SoftkeyTokenModel mapRow(ResultSet rs, int rowNum) throws SQLException {
+        public SoftkeyTokenModel mapRow(@NonNull ResultSet rs, int rowNum) throws SQLException {
             return SoftkeyTokenModel.builder()
                     .id(rs.getLong("id"))
                     .username(rs.getString("username"))
