@@ -2,6 +2,7 @@ package com.minedu.planificacion.diploma.certificacion_backend.presentation.cont
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -27,4 +28,11 @@ public class SolicitudesController {
     public ResponseEntity<ResponseModel<SolicitudesModel>> crearSolicitud(@RequestBody SolicitudesRequest solicitudesRequest) {
         return ResponseEntity.ok(ResponseModel.exito("solicitud registrada", solicitudesService.insertar(solicitudesRequest)));
     }
+
+    // @PostMapping("/{codigoSolicitud}")
+    // public ResponseEntity<ResponseModel<SolicitudesModel>> verSolicitud(
+
+    // ) {
+    //     return ResponseEntity.ok(ResponseModel.exito("solicitud registrada", solicitudesService.insertar(solicitudesRequest)));
+    // }
 }
